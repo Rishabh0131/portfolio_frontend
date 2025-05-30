@@ -1,0 +1,72 @@
+@use '@angular/material' as mat;
+
+
+mat-toolbar {
+  background-color: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  &:hover .logo {
+    transform: scale(1.05);
+    opacity: 0.9;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+}
+
+
+.logo {
+  height: 4rem;
+  width: auto;
+  margin-left: 20px;
+}
+
+.header-content {
+  flex-grow: 1 1 auto;
+}
+
+.spacer {
+  flex-grow: .96;
+}
+
+.toggleButton {
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.header-right {
+  display: flex;
+  align-items: right;
+  gap: 1rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+  font-size: medium;
+
+  transition: color 0.2s ease;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}

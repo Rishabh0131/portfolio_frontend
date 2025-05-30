@@ -1,0 +1,30 @@
+<mat-toolbar class="header">
+  <!-- Logo Link -->
+  <a routerLink="/" class="logo-link">
+    <img
+      [src]=" themeService.isDarkMode() ? './assets/logo_white.svg' : './assets/logo.svg'"
+      alt="Logo"
+      class="logo"
+    />
+  </a>
+
+  <span class="spacer"></span>
+
+  <div class="header-right">
+    <button
+      class="toggleButton"
+      mat-icon-button
+      (click)="toggleTheme()"
+      aria-label="Toggle Theme"
+    >
+      <mat-icon>{{ themeService.isDarkMode() ? 'dark_mode' : 'light_mode' }}</mat-icon>
+    </button>
+
+    <nav class="nav-links">
+      <a mat-button routerLink="/about">About</a>
+      <a mat-button routerLink="/projects">Projects</a>
+      <a mat-button routerLink="/blog">Blog</a>
+      <a mat-button routerLink="/contact">Contact</a>
+    </nav>
+  </div>
+</mat-toolbar>
