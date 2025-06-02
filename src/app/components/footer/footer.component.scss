@@ -1,0 +1,21 @@
+@use '@angular/material' as mat;
+
+mat-toolbar {
+  color: var(--mat-sys-on-background);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.footer-text {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+  font-size: medium;
+}

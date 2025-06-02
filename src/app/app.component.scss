@@ -1,3 +1,14 @@
 .content {
     background-color: var(--mat-sys-background);
 }
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+
+.main-content {
+  flex: 1;
+}
