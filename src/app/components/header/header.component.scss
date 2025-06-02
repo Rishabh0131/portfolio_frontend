@@ -6,6 +6,8 @@ mat-toolbar {
 }
 
 .header {
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   padding: 5px 10px;
@@ -16,6 +18,8 @@ mat-toolbar {
 .logo-link {
   display: flex;
   align-items: center;
+  padding-top: 5px;
+  padding-bottom: 5px;
   cursor: pointer;
 
   &:hover .logo {
@@ -67,5 +71,22 @@ mat-toolbar {
 
   &:hover {
     transform: scale(1.1);
+  }
+}
+
+.mobile-menu-button {
+  display: none;
+}
+
+.nav-links {
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .mobile-menu-button {
+    display: inline-flex;
   }
 }

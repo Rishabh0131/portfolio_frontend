@@ -1,2 +1,36 @@
-<div class = "content">
+<div class="content">
+    <div class="description">
+        <div>
+            <h1>Hi, I am <span>Rishabh Aggarwal</span>.</h1>
+            <h2>
+                I am a <span class="typing-text">{{ displayText }}</span><span class="cursor">|</span>
+            </h2>
+            <p class="p">
+                I have a passion for coding and building applications for fun. Lately,
+                I've been diving into cloud technologies and love experimenting with app
+                deployment across different platforms. Got an idea? I'd love to be a
+                part of it!
+            </p>
+            <button class="action-button">My Resume</button>
+        </div>
+        <div>
+            <img [src]="'./assets/pic_1.png'" alt="Logo" class="logo" />
+        </div>
+    </div>
+    <div class="career-container">
+        <h2>Career</h2>
+    </div>
+    <div class="description">
+        <div>
+            <p class="p">
+                I started as a backend developer, then picked up frontend skills to become a full-stack
+                developer. Along the way, I took on deploying projects from development to production. I also created a
+                few SDKs and even built a desktop app with Flutter, enjoying the variety and growth in my work.
+            </p>
+            <p class="p">
+                Wanna know more about my work?
+                <a routerLink="/projects" class="click-link">Click Here</a>
+            </p>
+        </div>
+    </div>
 </div>
