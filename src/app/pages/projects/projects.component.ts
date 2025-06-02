@@ -7,5 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './projects.component.scss'
 })
 export class ProjectsComponent {
-
+  
+  ngOnInit(): void {
+  window.scrollTo(0, 0);
+}
 }
