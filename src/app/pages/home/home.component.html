@@ -11,14 +11,18 @@
                 deployment across different platforms. Got an idea? I'd love to be a
                 part of it!
             </p>
-            <button class="action-button">My Resume</button>
+            <button class="action-button">Download Resume</button>
+            <a class="description-small-footer" routerLink="/about">
+                <span >Know more about me</span>
+                <mat-icon>arrow_forward</mat-icon>
+            </a>
         </div>
         <div>
             <img [src]="'./assets/pic_1.png'" alt="Logo" class="logo" />
         </div>
     </div>
-    <div class="career-container">
-        <h2>Career</h2>
+    <div class="sub-header-container">
+        <h2 class="shimmer-text">CAREER</h2>
     </div>
     <div class="description">
         <div>
@@ -28,9 +32,38 @@
                 few SDKs and even built a desktop app with Flutter, enjoying the variety and growth in my work.
             </p>
             <p class="p">
-                Wanna know more about my work?
+                Wanna know more about my projects?
                 <a routerLink="/projects" class="click-link">Click Here</a>
             </p>
+        </div>
+    </div>
+    <div class="slider-container">
+        <div class="slider" [ngStyle]="{transform: 'translateX(-' + currentSlide * 100 + '%)'}">
+            <div class="slide" *ngFor="let exp of experiences; let i = index" [class.active]="i === currentSlide">
+                <h3>{{ exp.role }}</h3>
+                <p><strong>{{ exp.company }}</strong> • {{ exp.duration }}</p>
+                <p class = "slider-p-content">{{ exp.description }}</p>
+            </div>
+        </div>
+        <button class="nav left" (click)="prevSlide()">&#10094;</button>
+        <button class="nav right" (click)="nextSlide()">&#10095;</button>
+    </div>
+    <div class="sub-header-container">
+        <h2 class="shimmer-text">MY SKILLS</h2>
+    </div>
+
+    <div class = "skills-container">
+        <div class="skills-section" *ngFor="let group of skillGroups">
+            <h3  class="skill-category">{{ group.category }}</h3>
+            <div class="skill" *ngFor="let skill of group.skills">
+                <div class="skill-label">
+                    <span>{{ skill.name }}</span>
+                    <span>{{ skill.level }}%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" [ngStyle]="{ width: skill.level + '%' }"></div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

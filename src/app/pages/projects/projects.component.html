@@ -1,1 +1,25 @@
-<div class="content"></div>
+<div class="content">
+  <div class="project-header">
+    <h1 class="shimmer-text">MY PROJECTS</h1>
+    <p class="project-description">Projects I have built that reflect my coding skills, experience, and technical creativity.</p>
+  </div>
+  <div class="project-container">
+    <div class="project-card" *ngFor="let project of projects">
+      <img [src]="project.imageUrl" alt="Project Image" class="project-image" />
+      <div class="overlay">
+        <div class="text-content">
+          <h2>{{ project.cardTitle }}</h2>
+          <p>{{ project.summary }}</p>
+        </div>
+        <div class="read-more">
+          <button class="show-more-icon" (click)="openModal(project)">
+            <mat-icon>read_more</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-project-modal *ngIf="showModal" [project]="selectedproject" (close)="closeModal()">
+  </app-project-modal>
+</div>

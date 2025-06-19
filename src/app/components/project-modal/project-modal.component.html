@@ -1,0 +1,42 @@
+<div class="content">
+  <div class="project-container">
+    <div class="modal-backdrop">
+      <div class="modal">
+        <button class="close-btn" (click)="onClose()">
+          <mat-icon>close</mat-icon>
+        </button>
+        <div class="modal-scrollable-content">
+          <h2>{{ project?.title }}</h2>
+          <p class="modal-summary">{{ project?.summary }}</p>
+
+          <div *ngIf="project?.content?.introduction" class="modal-section">
+            <h3>Introduction</h3>
+            <p>{{ project.content.introduction }}</p>
+          </div>
+
+          <div *ngIf="project?.content?.tech_stack" class="modal-section">
+            <h3>Tech Stack</h3>
+            <ul>
+              <li *ngIf="project.content.tech_stack.frontend">
+                <strong>Frontend:</strong> {{ project.content.tech_stack.frontend.join(', ') }}
+              </li>
+              <li *ngIf="project.content.tech_stack.backend">
+                <strong>Backend:</strong> {{ project.content.tech_stack.backend.join(', ') }}
+              </li>
+              <li *ngIf="project.content.tech_stack.cloud">
+                <strong>Cloud:</strong> {{ project.content.tech_stack.cloud.join(', ') }}
+              </li>
+            </ul>
+          </div>
+
+          <div *ngIf="project?.content?.main_content" class="modal-section">
+            <h3>Key Features</h3>
+            <ul>
+              <li *ngFor="let point of project.content.main_content">{{ point }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
