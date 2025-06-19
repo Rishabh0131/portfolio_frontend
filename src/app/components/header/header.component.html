@@ -29,7 +29,8 @@
     </button>
 
     <nav class="nav-links">
-      <a mat-button routerLink="/about">About</a>
+      <a mat-button routerLink="/">Home</a>
+      <a mat-button routerLink="/about">About Me</a>
       <a mat-button routerLink="/projects">Projects</a>
       <a mat-button routerLink="/blogs">Blog</a>
       <a mat-button routerLink="/contact">Contact</a>
@@ -37,7 +38,8 @@
   </div>
 
   <mat-menu #menu="matMenu">
-    <button mat-menu-item routerLink="/about">About</button>
+    <a mat-button routerLink="/">Home</a>
+    <button mat-menu-item routerLink="/about">About Me</button>
     <button mat-menu-item routerLink="/projects">Projects</button>
     <button mat-menu-item routerLink="/blogs">Blog</button>
     <button mat-menu-item routerLink="/contact">Contact</button>

@@ -1,0 +1,147 @@
+.content {
+  min-height: 100vh;
+  height: 100%;
+  width: 100%;
+  background-color: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+  margin: 0;
+  padding: 0;
+}
+
+.project-container {
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  max-width: 1400px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 2rem;
+}
+
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: white;
+}
+
+.close-btn:hover {
+  color: red;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(25px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+}
+
+.modal {
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 16px;
+  padding: 4rem 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  max-height: 80vh;
+  width: 90%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.modal-scrollable-content {
+  overflow-y: auto;
+  max-height: calc(80vh - 3rem); 
+  padding: 0 1rem;
+}
+
+.modal-scrollable-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-scrollable-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 16px;
+}
+
+.modal-scrollable-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.modal-summary {
+  font-size: 1rem;
+  color: #cccccc;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.modal-section {
+  margin-bottom: 1.5rem;
+}
+
+.modal-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #ffcc70;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 0.3rem;
+}
+
+.modal-section p,
+.modal-section li {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+.modal-section ul {
+  list-style: disc inside;
+  padding-left: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.modal-section li {
+  margin-bottom: 0.5rem;
+}
+
+
+@media (max-width: 600px) {
+  .modal {
+    width: 80%;
+    max-height: 70vh;
+    padding: 3rem 1rem;
+  }
+
+  .modal-scrollable-content {
+    max-height: calc(90vh - 3rem); 
+  }
+
+  .close-btn {
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .modal h2 {
+    font-size: 1.2rem;
+  }
+
+  .modal li {
+    font-size: 0.95rem;
+  }
+}

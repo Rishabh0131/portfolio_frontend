@@ -1,1 +1,26 @@
-<div class="content"></div>
+<div class="content">
+  <div class="blog-header">
+    <h1 class="shimmer-text" >MY BLOGS</h1>
+    <p class="blog-description">A collection of technical insights, tutorials, and development stories from my journey.
+    </p>
+  </div>
+  <div class="blog-container">
+    <div class="blog-card" *ngFor="let blog of blogs">
+      <img [src]="blog.imageUrl" alt="Project Image" class="blog-image" />
+      <div class="overlay">
+        <div class="text-content">
+          <h2>{{ blog.cardTitle }}</h2>
+          <p>{{ blog.summary }}</p>
+        </div>
+        <div class="read-more">
+          <button class="show-more-icon" (click)="openModal(blog)">
+            <mat-icon>read_more</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-blog-modal *ngIf="showModal" [blog]="selectedBlog" (close)="closeModal()">
+  </app-blog-modal>
+</div>

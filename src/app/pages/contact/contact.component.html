@@ -1,1 +1,40 @@
-<div class="content"></div>
+<div class="content">
+  <div class="contact-container">
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+      <h2>CONTACT ME</h2>
+
+      <label for="fullName">Full Name*</label>
+      <input id="fullName" formControlName="fullName" />
+      <div *ngIf="formSubmitted && contactForm.get('fullName')?.invalid">
+        <small *ngIf="contactForm.get('fullName')?.errors?.['required']">Full name is required.</small>
+        <small *ngIf="contactForm.get('fullName')?.errors?.['pattern']">Only letters and spaces allowed.</small>
+      </div>
+
+      <label for="email">Email*</label>
+      <input id="email" formControlName="email" />
+      <div *ngIf="formSubmitted && contactForm.get('email')?.invalid">
+        <small *ngIf="contactForm.get('email')?.errors?.['required']">Email is required.</small>
+        <small *ngIf="contactForm.get('email')?.errors?.['email']">Enter a valid email.</small>
+      </div>
+
+      <label for="phone">Phone (Optional)</label>
+      <input id="phone" formControlName="phone" />
+      <div *ngIf="formSubmitted && contactForm.get('phone')?.invalid">
+        <small *ngIf="contactForm.get('phone')?.errors?.['pattern']">Enter a 10-digit number.</small>
+      </div>
+
+      <label for="message">Message*</label>
+      <textarea id="message" formControlName="message" rows="5"></textarea>
+      <div *ngIf="formSubmitted && contactForm.get('message')?.invalid">
+        <small *ngIf="contactForm.get('message')?.errors?.['required']">Message is required.</small>
+        <small *ngIf="contactForm.get('message')?.errors?.['minlength']">Minimum 10 characters required.</small>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="action-button submit-btn" >Submit</button>
+        <button type="reset" class="action-button reset-btn" (click)="onReset()">Reset</button>
+      </div>
+    </form>
+
+  </div>
+</div>

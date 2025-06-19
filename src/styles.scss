@@ -30,6 +30,48 @@ html, body {
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden; 
+  background-color: black;
 }
 
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+
+.modal-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+
+.shimmer-text {
+  font-size: 2.6rem;
+  font-weight: bold;
+  display: inline-block;
+  margin: 0 auto;
+  padding: 3rem 0rem 1rem 0rem;
+  text-align: center;
+  position: relative;
+   background: linear-gradient(
+    90deg,
+    #1e6fd9 0%,
+    rgba(70, 208, 250, 0.8) 40%,
+    #1e6fd9 60%,
+    #1e6fd9 100%
+  );
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 4s linear infinite;
+}
+
+@keyframes textShine {
+  0% {
+    background-position: -150% center;
+  }
+  100% {
+    background-position: 150% center;
+  }
+}
