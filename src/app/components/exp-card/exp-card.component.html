@@ -1,0 +1,21 @@
+<div class="experience-card">
+  <ng-container *ngIf="experience.data !== 'empty'; else waitingCard">
+    <img [src]="experience.company" alt="Company Logo" class="company-logo" />
+
+    <div class="details">
+      <h3 class="role">{{ experience.role }}</h3>
+      <p class="duration">{{ experience.duration }}</p>
+      <p class="description">{{ experience.description }}</p>
+    </div>
+  </ng-container>
+
+  <ng-template #waitingCard>
+    <div class="placeholder-content">
+      <div class="placeholder-content">
+        <mat-icon class="waiting-icon" fontIcon="schedule"></mat-icon>
+        <p class="waiting-text">Waiting for You</p>
+        <p class="waiting-subtext">Your next role could be here.</p>
+      </div>
+    </div>
+  </ng-template>
+</div>

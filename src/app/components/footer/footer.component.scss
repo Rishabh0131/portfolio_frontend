@@ -1,44 +1,202 @@
-@use '@angular/material' as mat;
-
-mat-toolbar {
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  flex-wrap: wrap;
+.footer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
   color: var(--mat-sys-on-background);
 }
 
-.footer {
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 100vw;
-  box-sizing: border-box;
+.light-theme {
+  background-color: var(--mat-sys-surface);
 }
 
-.footer-text {
-  white-space: normal;
-  text-decoration: none;
+.dark-theme {
+  background-color: var(--mat-toolbar-container-background-color);
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 0 0 0;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.footer-left-content-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.footer-right-content-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.footer-logo {
+  padding: 0.3rem 0;
+  width: 60px;
+  height: auto;
+}
+
+.footer-message {
+  font-family: 'Varela', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 420px;
+  color: var(--mat-sys-on-background);
+  border-left: 4px solid #007bff;
+  transition: all 0.3s ease;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  border-radius: 8px;
+
+  strong {
+    color: #007bff;
+    font-weight: 500;
+  }
+}
+
+.left-footer-title h1 {
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #1e6fd9 0%,
+    rgba(70, 208, 250, 0.8) 40%,
+    #1e6fd9 60%,
+    #1e6fd9 100%
+  );
+   background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 4s linear infinite;
+}
+
+.right-footer-title h1 {
+  margin: 0 auto;
+  padding: 1.5rem 0;
+}
+
+.action-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.85rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 550;
+  font-size: 1rem;
+  font-family: Varela, sans-serif !important;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  border: 2px solid transparent;
+  background-color: var(--mat-sys-background);
+  color: #007bff;
+  border-color: #007bff;
+  gap: 1rem;
+
+  img {
+    width: 20px;
+    height: 20px;
+    filter: invert(0.5);
+  }
+}
+
+.action-button:hover {
+  transform: scale(1.05);
+}
+
+.footer-links {
+  padding-top: 1rem;
+  display: flex;
+  gap: 0.8rem;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: transparent;
+  transition: transform 0.2s ease;
+
+  img {
+    width: 30px;
+    height: 30px;
+    filter: invert(0.5);
+  }
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.bottom-footer-content {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
   font-weight: 500;
   font-size: medium;
-  padding: 0 1rem;
-  max-width: 100%;
+  padding: 1rem 0;
+  border-top: 1px solid grey;
+
+  .angular-logo {
+    width: 20px;
+    height: 20px;
+    vertical-align: top;
+    margin-left: 4px;
+    filter: invert(0.5);
+  }
+
 }
 
 @media (max-width: 768px) {
-  .footer {
+  .footer-container {
+    display: flex;
     flex-direction: column;
-    padding: 12px 8px;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    padding: 1rem 1rem 0 1rem;
   }
 
-  .footer-text {
+  .footer-left-content-container,
+  .footer-right-content-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .bottom-footer-content {
     font-size: small;
+    text-align: center;
+    padding-left: 1.5rem;
+
+    .angular-logo {
+      width: 15px;
+      height: 15px;
+    }
   }
 
-  .spacer {
-    display: none;
+  .footer-message {
+    max-width: 380px;
   }
 }

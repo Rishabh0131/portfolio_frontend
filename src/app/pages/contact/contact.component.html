@@ -1,4 +1,13 @@
 <div class="content">
+
+  <div *ngIf="notification" class="notification-box" [ngClass]="notification.type">
+    {{ notification.message }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+
   <div class="contact-container">
     <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
       <h2>CONTACT ME</h2>
@@ -31,7 +40,7 @@
       </div>
 
       <div class="form-buttons">
-        <button type="submit" class="action-button submit-btn" >Submit</button>
+        <button type="submit" class="action-button submit-btn">Submit</button>
         <button type="reset" class="action-button reset-btn" (click)="onReset()">Reset</button>
       </div>
     </form>

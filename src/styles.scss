@@ -4,12 +4,19 @@
 @use '@angular/material' as mat;
 
 html {
-  @include mat.theme((
-    color: mat.$azure-palette,
-    typography: Roboto,
-    density: 0,
-  ));
+  @include mat.theme(
+    (
+      color: mat.$azure-palette,
+      typography: Roboto,
+      density: 0,
+    ),
+  );
 }/* You can add global styles to this file, and also import other style files */
+
+html {
+  --mat-sys-elevation-level3: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --mat-sys-outline: 1px solid rgba(0, 0, 0, 0.06);
+}
 
 .darkMode {
   @include mat.theme(
@@ -20,8 +27,13 @@ html {
         tertiary: mat.$blue-palette,
       ),
     ),
-    $overrides: ("background" : #313335)
+    $overrides: ("background" : #2a2b2d)
   );
+}
+
+.darkMode {
+  --mat-sys-elevation-level3: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --mat-sys-outline: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 html, body {
@@ -35,6 +47,9 @@ html, body {
 
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
 
 .modal-open {
   overflow: hidden;
@@ -52,7 +67,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   padding: 3rem 0rem 1rem 0rem;
   text-align: center;
   position: relative;
-   background: linear-gradient(
+  background: linear-gradient(
     90deg,
     #1e6fd9 0%,
     rgba(70, 208, 250, 0.8) 40%,

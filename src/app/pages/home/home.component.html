@@ -6,14 +6,13 @@
                 I am a <span class="typing-text">{{ displayText }}</span><span class="cursor">|</span>
             </h2>
             <p class="p">
-                I have a passion for coding and building applications for fun. Lately,
-                I've been diving into cloud technologies and love experimenting with app
-                deployment across different platforms. Got an idea? I'd love to be a
-                part of it!
+                I have a passion for coding and building applications for fun. Lately, I have been diving into cloud
+                technologies and love experimenting with app deployment across different platforms. Got an idea? I'd
+                love to be a part of it!
             </p>
-            <button class="action-button">Download Resume</button>
+            <button class="action-button" (click)="openResume()">Download Resume</button>
             <a class="description-small-footer" routerLink="/about">
-                <span >Know more about me</span>
+                <span>Know more about me</span>
                 <mat-icon>arrow_forward</mat-icon>
             </a>
         </div>
@@ -32,29 +31,34 @@
                 few SDKs and even built a desktop app with Flutter, enjoying the variety and growth in my work.
             </p>
             <p class="p">
-                Wanna know more about my projects?
+                Would you like to learn more about the projects I have built?
                 <a routerLink="/projects" class="click-link">Click Here</a>
             </p>
         </div>
     </div>
-    <div class="slider-container">
-        <div class="slider" [ngStyle]="{transform: 'translateX(-' + currentSlide * 100 + '%)'}">
-            <div class="slide" *ngFor="let exp of experiences; let i = index" [class.active]="i === currentSlide">
-                <h3>{{ exp.role }}</h3>
-                <p><strong>{{ exp.company }}</strong> • {{ exp.duration }}</p>
-                <p class = "slider-p-content">{{ exp.description }}</p>
-            </div>
+    <div class="experience-container">
+        <button class="scroll-button left" (click)="prevCard()"  [disabled]="activeIndex === 0">
+            <span class="material-icons">chevron_left</span>
+        </button>
+
+        <div class="experience-wrapper" [@slideAnimation]="activeIndex">
+            <app-exp-card *ngIf="experiences[activeIndex]" [experience]="experiences[activeIndex]">
+            </app-exp-card>
         </div>
-        <button class="nav left" (click)="prevSlide()">&#10094;</button>
-        <button class="nav right" (click)="nextSlide()">&#10095;</button>
+
+        <button class="scroll-button right" (click)="nextCard()" [disabled]="activeIndex === experiences.length - 1">
+            <span class="material-icons">chevron_right</span>
+        </button>
     </div>
+
+
     <div class="sub-header-container">
         <h2 class="shimmer-text">MY SKILLS</h2>
     </div>
 
-    <div class = "skills-container">
+    <div class="skills-container">
         <div class="skills-section" *ngFor="let group of skillGroups">
-            <h3  class="skill-category">{{ group.category }}</h3>
+            <h3 class="skill-category">{{ group.category }}</h3>
             <div class="skill" *ngFor="let skill of group.skills">
                 <div class="skill-label">
                     <span>{{ skill.name }}</span>

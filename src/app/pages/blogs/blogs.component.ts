@@ -66,7 +66,7 @@ export class BlogsComponent {
     }
     ,
     {
-      cardTitle: "Software Engineer vs DevOps Engineer",
+      cardTitle: "Software vs DevOps Engineer",
       title: "Understanding the Key Differences Between Software Engineers and DevOps Engineers",
       summary: "Software and DevOps both play vital roles but focus on different stages of the development lifecycle.",
       content: {
@@ -91,7 +91,6 @@ export class BlogsComponent {
   showModal = false;
 
   openModal(blog: any) {
-    console.log('Opening modal for blog:', blog);
     this.selectedBlog = blog;
     this.showModal = true;
     document.body.classList.add('modal-open');

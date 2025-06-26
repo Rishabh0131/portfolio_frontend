@@ -1,7 +1,54 @@
-<mat-toolbar class="footer" [color]="themeService.isDarkMode() ? 'primary' : 'accent'">
-  <div class="footer-text">
-    Copyright Rishabh Aggarwal © 2025. All rights reserved. Made with ❤️ in Angular 19
+<footer class="footer" [ngClass]="themeService.isDarkMode() ? 'dark-theme' : 'light-theme'">
+
+  <div class="footer-container">
+
+
+    <!-- LEFT: Useful Links -->
+    <div class="footer-left-content-container">
+      <div class="left-footer-title">
+        <h1>CREATED FOR DEVELOPERS</h1>
+      </div>
+      <p class="footer-message">
+        I created this portfolio for developers because I noticed that many of them don't have one.
+        I hope it's easy enough to replicate. <strong>P.S. Changes are welcome.</strong>
+      </p>
+
+      <button class="action-button" (click)="openGit()">
+        <img src="assets/link_logo/git.svg" alt="Github Logo" />
+        Clone This Portfolio
+      </button>
+    </div>
+
+    <!-- RIGHT: Message & Social -->
+    <div class="footer-right-content-container">
+      <div class="right-footer-title">
+        <h1>RA</h1>
+      </div>
+      <p class="footer-message">
+        Thanks for visiting my portfolio. If you liked my work and want to hire me, feel free to reach out anytime. I'll
+        definitely get back to you and answer all your queries.
+      </p>
+
+      <div class="footer-links">
+        <a class="footer-social-link" href="https://github.com/Rishabh0131" target="_blank" rel="noopener noreferrer"
+          aria-label="Github">
+          <img src="assets/link_logo/github.svg" alt="Github Logo" />
+        </a>
+        <a class="footer-social-link" href="https://www.linkedin.com/in/rishabh-aggarwal-952433181" target="_blank" rel="noopener noreferrer"
+          aria-label="LinkedIn">
+          <img src="assets/link_logo/linkedin.svg" alt="LinkedIn Logo" />
+        </a>
+        <a class="footer-social-link" [href]="emailHref"  target="_blank" rel="noopener noreferrer"
+          aria-label="Email">
+          <img src="assets/link_logo/email-at.svg" alt="Email Logo" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Note -->
+    <div class="bottom-footer-content">
+      Copyright Rishabh Aggarwal © {{ currentYear }}. All rights reserved. Made with ❤️ in
+      <img class="angular-logo" src="assets/link_logo/angular-logo.svg" alt="Angular" />
+    </div>
   </div>
-  <span class="spacer"></span>
-  
-</mat-toolbar>
+</footer>

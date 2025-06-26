@@ -35,8 +35,13 @@
   aspect-ratio: 16 / 9;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  
+  box-shadow: var(--mat-sys-elevation-level3);
+}
+
+.project-card:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 50%; // or adjust as needed
 }
 
 .project-image {
@@ -107,6 +112,11 @@
     aspect-ratio: 10/6;
   }
 
+  .project-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%; // or adjust as needed
+  }
   .text-content h2 {
     font-size: 1rem;
   }

@@ -1,12 +1,35 @@
-import { Component, } from '@angular/core';
+import { Component} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { ExpCardComponent } from '../../components/exp-card/exp-card.component';
+import { environment } from '../../../environments/environment';
+import {
+  trigger,
+  transition,
+  style,
+  animate,
+} from '@angular/animations';
+
+
+
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CommonModule, MatIconModule],
+  imports: [RouterLink, CommonModule, MatIconModule, ExpCardComponent],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  styleUrl: './home.component.scss',
+  animations: [
+    trigger('slideAnimation', [
+      transition(':increment', [
+        style({ transform: 'translateX(100%)', opacity: 0 }),
+        animate('600ms cubic-bezier(0.25, 0.8, 0.25, 1)', style({ transform: 'translateX(0)', opacity: 1 }))
+      ]),
+      transition(':decrement', [
+        style({ transform: 'translateX(-100%)', opacity: 0 }),
+        animate('600ms cubic-bezier(0.25, 0.8, 0.25, 1)', style({ transform: 'translateX(0)', opacity: 1 }))
+      ]),
+    ])
+  ]
 })
 export class HomeComponent {
 
@@ -18,24 +41,24 @@ export class HomeComponent {
   typingSpeed = 100;
   pauseAfterTyped = 1000;
   pauseAfterDelete = 500;
+  atStart = true;
+  atEnd = false;
 
- experiences = [
-  {
-    role: 'Jr. Backend Developer',
-    company: 'MCSAM',
-    duration: 'Oct 2020 - Nov 2024',
-    description: `Developed applications and SDKs using REST APIs and microservices with Django, Flutter, and Flask. Deployed to AWS and collaborated with teams for seamless development and deployment.`,
-  },
-  {
-    role: '',
-    company: 'Waiting for you',
-    duration: '',
-    description: '',
-  },
-];
 
-  currentSlide = 0;
-  slideInterval: any;
+  experiences = [
+    {
+      company: 'assets/company/mcsam_logo.svg',
+      role: 'Jr. Backend Developer',
+      duration: 'Oct 2022 - Nov 2024',
+      description: `Developed applications and SDKs using REST APIs and microservices with Django, Flutter, and Flask. Deployed to AWS and collaborated with teams for seamless development and deployment.`,
+    },
+    {
+      data: "empty",
+    }
+  ];
+
+  activeIndex = 0;
+  intervalId: any;
 
   skillGroups = [
     {
@@ -66,7 +89,7 @@ export class HomeComponent {
 
   ngOnInit() {
     this.typeText();
-    this.startAutoSlide();
+    this.intervalId = setInterval(() => this.nextCard(), 4000);
   }
 
   typeText() {
@@ -92,21 +115,27 @@ export class HomeComponent {
     setTimeout(() => this.typeText(), delay);
   }
 
-  nextSlide() {
-    this.currentSlide = (this.currentSlide + 1) % this.experiences.length;
+  openResume() {
+    window.open(environment.resumeUrl, '_blank');
+  }
+  nextCard() {
+    if (this.activeIndex < this.experiences.length - 1) {
+      this.activeIndex++;
+    } else {
+      this.activeIndex = 0;
+    }
   }
 
-  prevSlide() {
-    this.currentSlide =
-      (this.currentSlide - 1 + this.experiences.length) % this.experiences.length;
-  }
-
-  startAutoSlide() {
-    this.slideInterval = setInterval(() => this.nextSlide(), 5000); // 5 seconds
+  prevCard() {
+    if (this.activeIndex > 0) {
+      this.activeIndex--;
+    } else {
+      this.activeIndex = this.experiences.length - 1;
+    }
   }
 
   ngOnDestroy() {
-    clearInterval(this.slideInterval);
+    clearInterval(this.intervalId);
   }
 
 }
