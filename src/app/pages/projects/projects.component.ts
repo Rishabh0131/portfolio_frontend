@@ -55,7 +55,7 @@ export class ProjectsComponent {
           "All test data is stored in a local database for future review and traceability."
         ]
       },
-      imageUrl: "./assets/project/engine_test.PNG"
+      imageUrl: "./assets/project/engine_test.jpg"
     },
     {
       cardTitle: "Portfolio Site",
@@ -79,7 +79,7 @@ export class ProjectsComponent {
           "Planned CI/CD pipeline integration for future automated deployments."
         ]
       },
-      imageUrl: "./assets/project/portfolio.JPG"
+      imageUrl: "./assets/project/portfolio.jpg"
     },
     {
       cardTitle: "Cross-Platform Payment SDKs",
@@ -99,7 +99,7 @@ export class ProjectsComponent {
           "Supported ongoing versioning and backward compatibility.",
         ]
       },
-      imageUrl: "./assets/project/sdk_img.PNG"
+      imageUrl: "./assets/project/sdk_img.jpg"
     },
     {
       cardTitle: "Payment Page Testing",
@@ -120,7 +120,7 @@ export class ProjectsComponent {
           "Improves confidence in production readiness of payment integrations."
         ]
       },
-      imageUrl: "./assets/project/selenium_py.png"
+      imageUrl: "./assets/project/selenium_py.jpg"
     }
   ];
 

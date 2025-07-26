@@ -80,7 +80,7 @@ export class BlogsComponent {
         ],
         "conclusion": "Software Engineers and DevOps Engineers complement each other. While Software Engineers build applications, DevOps Engineers ensure those applications are delivered reliably and at scale. In modern agile teams, both roles are essential for success."
       },
-      imageUrl: "./assets/blog/devops_engineer_vs_software_engineer.png"
+      imageUrl: "./assets/blog/devops_engineer_vs_software_engineer.jpg"
     }
     ,
 
