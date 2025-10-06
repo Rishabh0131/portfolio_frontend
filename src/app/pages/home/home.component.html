@@ -62,10 +62,10 @@
             <div class="skill" *ngFor="let skill of group.skills">
                 <div class="skill-label">
                     <span>{{ skill.name }}</span>
-                    <span>{{ skill.level }}%</span>
+                    <span>{{ skill.level }}</span>
                 </div>
                 <div class="progress-bar">
-                    <div class="progress-fill" [ngStyle]="{ width: skill.level + '%' }"></div>
+                    <div class="progress-fill" [ngStyle]="{ width: getBarWidth(skill.level) }"></div>
                 </div>
             </div>
         </div>

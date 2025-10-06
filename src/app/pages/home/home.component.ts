@@ -11,7 +11,7 @@ import {
   animate,
 } from '@angular/animations';
 
-
+type SkillLevel = 'Beginner' | 'Intermediate' | 'Proficient' | 'Advanced' | 'Expert';
 
 @Component({
   selector: 'app-home',
@@ -22,18 +22,29 @@ import {
     trigger('slideAnimation', [
       transition(':increment', [
         style({ transform: 'translateX(100%)', opacity: 0 }),
-        animate('600ms cubic-bezier(0.25, 0.8, 0.25, 1)', style({ transform: 'translateX(0)', opacity: 1 }))
+        animate(
+          '600ms cubic-bezier(0.25, 0.8, 0.25, 1)',
+          style({ transform: 'translateX(0)', opacity: 1 })
+        ),
       ]),
       transition(':decrement', [
         style({ transform: 'translateX(-100%)', opacity: 0 }),
-        animate('600ms cubic-bezier(0.25, 0.8, 0.25, 1)', style({ transform: 'translateX(0)', opacity: 1 }))
+        animate(
+          '600ms cubic-bezier(0.25, 0.8, 0.25, 1)',
+          style({ transform: 'translateX(0)', opacity: 1 })
+        ),
       ]),
-    ])
-  ]
+    ]),
+  ],
 })
 export class HomeComponent {
-
-  roles: string[] = ['Backend Engineer', 'Frontend Engineer', 'DevOps Engineer', 'Software Engineer', 'Engineerrr !'];
+  roles: string[] = [
+    'Backend Engineer',
+    'Frontend Engineer',
+    'DevOps Engineer',
+    'Software Engineer',
+    'Engineerrr !',
+  ];
   displayText: string = '';
   currentRoleIndex = 0;
   charIndex = 0;
@@ -44,7 +55,6 @@ export class HomeComponent {
   atStart = true;
   atEnd = false;
 
-
   experiences = [
     {
       company: 'assets/company/mcsam_logo.svg',
@@ -53,8 +63,8 @@ export class HomeComponent {
       description: `Developed applications and SDKs using REST APIs and microservices with Django, Flutter, and Flask. Deployed to AWS and collaborated with teams for seamless development and deployment.`,
     },
     {
-      data: "empty",
-    }
+      data: 'empty',
+    },
   ];
 
   activeIndex = 0;
@@ -64,28 +74,38 @@ export class HomeComponent {
     {
       category: 'Languages',
       skills: [
-        { name: 'Python', level: 95 },
-        { name: 'TypeScript', level: 80 },
-        { name: 'SQL', level: 90 }
-      ]
+        { name: 'Python', level: 'Advanced' },
+        { name: 'SQL', level: 'Proficient' },
+        { name: 'TypeScript', level: 'Proficient' },
+      ],
     },
     {
       category: 'Frameworks & Libraries',
       skills: [
-        { name: 'Angular', level: 85 },
-        { name: 'FastAPI', level: 80 },
-        { name: 'Django', level: 70 }
-      ]
+        { name: 'Django', level: 'Advanced' },
+        { name: 'Flask', level: 'Proficient' },
+        { name: 'FastAPI', level: 'Intermediate' },
+        { name: 'Angular', level: 'Intermediate' },
+      ],
     },
     {
       category: 'DevOps & Tools',
       skills: [
-        { name: 'Docker', level: 85 },
-        { name: 'Jenkins', level: 75 },
-        { name: 'GCP', level: 70 }
-      ]
-    }
+        { name: 'Docker', level: 'Intermediate' },
+        { name: 'Jenkins', level: 'Beginner' },
+        { name: 'AWS', level: 'Intermediate' },
+        { name: 'GCP', level: 'Beginner' },
+      ],
+    },
   ];
+
+  levelWidthMap = {
+    Beginner: 30,
+    Intermediate: 55,
+    Proficient: 65,
+    Advanced: 80,
+    Expert: 100,
+  } as const ;
 
   ngOnInit() {
     this.typeText();
@@ -115,6 +135,9 @@ export class HomeComponent {
     setTimeout(() => this.typeText(), delay);
   }
 
+  getBarWidth(level: string): string {
+    return (this.levelWidthMap[level as keyof typeof this.levelWidthMap] ?? 0) + '%';
+  }
   openResume() {
     window.open(environment.resumeUrl, '_blank');
   }
@@ -137,5 +160,6 @@ export class HomeComponent {
   ngOnDestroy() {
     clearInterval(this.intervalId);
   }
-
 }
+
+
