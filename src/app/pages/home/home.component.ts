@@ -11,7 +11,6 @@ import {
   animate,
 } from '@angular/animations';
 
-type SkillLevel = 'Beginner' | 'Intermediate' | 'Proficient' | 'Advanced' | 'Expert';
 
 @Component({
   selector: 'app-home',
